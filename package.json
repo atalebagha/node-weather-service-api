@@ -1,0 +1,11 @@
+{
+  "name": "weather-report",
+  "version": "1.0.0",
+  "description": "weather reporting backend",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"test\""
+  },
+  "author": "Abdul Taleb",
+  "license": "ISC"
+}
