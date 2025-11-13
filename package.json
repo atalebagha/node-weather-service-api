@@ -4,7 +4,10 @@
   "description": "weather reporting backend",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"test\""
+    "test": "echo \"test\"",
+    "dev": "nodemon src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
   },
   "author": "Abdul Taleb",
   "license": "ISC",
