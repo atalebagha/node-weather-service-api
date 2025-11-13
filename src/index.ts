@@ -7,7 +7,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req: Request, res: Response) => {
-  res.json({ message: "Test response" });
+  res.json({ message: "Test response!" });
 });
 
 app.listen(PORT, () => {
