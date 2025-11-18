@@ -52,3 +52,8 @@ export interface NWSForecastResponse {
     periods: NWSForecastPeriod[];
   };
 }
+
+export interface WeatherResponse {
+  forcast: string;
+  temperatureRating: string;
+}

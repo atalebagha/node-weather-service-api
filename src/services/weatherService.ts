@@ -3,6 +3,7 @@ import {
   Coordinates,
   NWSPointResponse,
   NWSForecastResponse,
+  WeatherResponse,
 } from "../types/weather";
 
 const getTemperatureRating = (temp: number) => {
@@ -41,7 +42,9 @@ class WeatherService {
     return response.data;
   }
 
-  async getWeatherByCoordinates(coordinates: Coordinates): Promise<any> {
+  async getWeatherByCoordinates(
+    coordinates: Coordinates,
+  ): Promise<WeatherResponse> {
     const pointData = await this.getPointData(coordinates);
 
     const forecastData = await this.getForecast(pointData.properties.forecast);

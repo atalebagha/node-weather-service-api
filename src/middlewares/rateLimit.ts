@@ -9,4 +9,5 @@ export const apiLimiter = rateLimit({
   },
   standardHeaders: true,
   legacyHeaders: false,
+  // TODO: use redis rate limit client instead of server memory
 });
