@@ -5,6 +5,12 @@ import {
   NWSForecastResponse,
 } from "../types/weather";
 
+const getTemperatureRating = (temp: number) => {
+  if (temp < 55) return "cold";
+  if (temp < 80) return "moderate";
+  return "hot";
+};
+
 class WeatherService {
   private client;
   private baseURL: string = "https://api.weather.gov";
@@ -40,12 +46,13 @@ class WeatherService {
 
     const forecastData = await this.getForecast(pointData.properties.forecast);
 
+    const periods = forecastData.properties.periods;
+    const currentPeriod = periods[0];
     return {
-      point: pointData,
-      forcast: forecastData,
+      forcast: currentPeriod.shortForecast,
+      temperatureRating: getTemperatureRating(currentPeriod.temperature),
     };
   }
 }
 
-// Export singleton instance
 export default new WeatherService();
