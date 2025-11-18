@@ -5,6 +5,7 @@ import { weatherQuerySchema } from "../schemas/weatherSchema";
 import { validate } from "../middlewares/validate";
 import { cache } from "../middlewares/cache";
 import { apiLimiter } from "../middlewares/rateLimit";
+import { authenticate } from "../middlewares/auth";
 
 const router = Router();
 
@@ -12,6 +13,7 @@ const router = Router();
 router.get(
   "/",
   apiLimiter,
+  authenticate,
   validate(z.object({ query: weatherQuerySchema })),
   cache(600),
   getWeatherByLatLong,

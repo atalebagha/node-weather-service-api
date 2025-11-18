@@ -34,7 +34,7 @@ The API will be available at `http://localhost:3001`
 ### Get Weather forcast
 
 ```bash
-curl "http://localhost:3001/api/weather?lat=37.7749&long=-122.4194"
+curl -H "Authorization: Basic dXNlcg==" "http://localhost:3001/api/weather?lat=37.7749&long=-122.4194" | jq
 ```
 
 ## Testing
@@ -55,7 +55,7 @@ docker-compose down
   "success": true,
   "data": {
     "forcast": "Sunny",
-    "temperatureRating": "hot"
+    "temperatureRating": "moderate"
   }
 }
 ```
