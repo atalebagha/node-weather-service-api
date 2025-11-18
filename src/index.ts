@@ -1,5 +1,6 @@
 import express, { Application, Request, Response } from "express";
 import routes from "./routes";
+import { requestLogger } from "./middlewares/requestLogger";
 
 // set env variables
 // dotenv.config();
@@ -9,6 +10,8 @@ const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(requestLogger);
 
 app.get("/", (req: Request, res: Response) => {
   res.json({ message: "Test response!" });
